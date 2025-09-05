@@ -1,3 +1,9 @@
+[创建 RDD 的典型方式](https://time.geekbang.org/column/article/418079)
+
+<img width="720" height="266" alt="image" src="https://github.com/user-attachments/assets/d6370e3b-c76d-4a5b-9407-25f83a00550b" />
+
+
+
 
 Spark(Scala)
 ```Scala
