@@ -2,11 +2,12 @@
 Spark(Scala)
 ```Scala
 import org.apache.spark.rdd.RDD
+
 val words: Array[String] = Array("Spark", "is", "cool")
 val rdd: RDD[String] = sc.parallelize(words)
 ```
 
-From above code, where we get the sc object?
+From above code, where we get the **sc** object?
 
 
 ***
@@ -45,6 +46,8 @@ In modern Spark (especially from Spark 2.x onward), the recommended entry point 
 You can access the SparkContext from a SparkSession like this:
 
 ```scala
+import org.apache.spark.sql.SparkSession
+
 val spark = SparkSession.builder().getOrCreate()
 val sc = spark.sparkContext
 ```
