@@ -1,5 +1,8 @@
 [大数据的Hello World](https://time.geekbang.org/column/article/415209)
 
+<img width="2512" height="355" alt="image" src="https://github.com/user-attachments/assets/84c8e96e-2aec-40f4-8579-58531e5a0f10" />
+
+
 Uploaded the file to my Lakehouse File like following:
 <img width="1592" height="639" alt="image" src="https://github.com/user-attachments/assets/d3e8482c-34c1-4ed5-a32d-c82c987a1dc4" />
 
