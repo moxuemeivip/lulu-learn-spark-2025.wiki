@@ -71,4 +71,93 @@ So when you use `sc.parallelize(...)`, you're using the lower-level RDD API via 
 
 ***
 
+Most Use Case for the parallelize is Small data size RDD create from Driver.
+
+
+***
+
+The commonly used for big size RDD is API like SparkContext.textFile to create RDD from external data source.
+
+```Scala
+import org.apache.spark.rdd.RDD 
+
+val rootPath: String = "Files/rawFiles"
+val file: String = s"${rootPath}/wikiOfSpark.txt" 
+
+val lineRDD: RDD[String] = spark.sparkContext.textFile(file)
+```
+
+***
+The most used Map() RDD
+
+```Scala
+val cleanWordRDD: RDD[String] = wordRDD.filter(word => !word.equals("")) 
+
+// 把RDD元素转换为（Key，Value）的形式
+val kvRDD: RDD[(String, Int)] = cleanWordRDD.map(word => (word, 1))
+```
+
+We can convert it to following version:
+```Scala 
+// 定义映射函数f
+def f(word: String): (String, Int) = {
+return (word, 1)
+}
+ 
+val cleanWordRDD: RDD[String] = wordRDD.filter(word => !word.equals("")) 
+val kvRDD: RDD[(String, Int)] = cleanWordRDD.map(f)
+
+```
+
+注意事项:
+map(f) 是以元素为粒度对 RDD 做数据转换的，在某些计算场景下，这个特点会严重影响执行效率
+
+mapPartitions，mapPartitionsWithIndex 多出了一个数据分区索引, 让 Spark 在更粗的数据粒度上去处理数据.
+
+For Example:
+<img width="1127" height="320" alt="image" src="https://github.com/user-attachments/assets/ec35719a-f9f8-4a17-aa50-e89befbb511c" />
+
+
+***
+flatMap：从元素到集合、再从集合到元素
+
+```scala
+// 读取文件内容
+val lineRDD: RDD[String] = _ // 请参考第一讲获取完整代码
+// 以行为单位提取相邻单词
+val wordPairRDD: RDD[String] = lineRDD.flatMap( line => {
+  // 将行转换为单词数组
+  val words: Array[String] = line.split(" ")
+  // 将单个单词数组，转换为相邻单词数组
+  for (i <- 0 until words.length - 1) yield words(i) + "-" + words(i+1)
+})
+```
+
+<img width="1131" height="401" alt="image" src="https://github.com/user-attachments/assets/d5720ebe-cb7a-4f31-8ec7-9103b470b941" />
+
+The test code from my Fabric Notebook:
+```scala
+import org.apache.spark.rdd.RDD
+
+var FilePath: String = "Files/rawFiles/wikiOfSpark.txt"
+var lineRDD: RDD[String] = sc.textFile(FilePath)
+
+lineRDD.take(5).foreach(println)
+
+
+var wordsPairdRDD: RDD[String] = lineRDD.flatMap(line => {
+     var words: Array[String] = line.split(" ")
+     for(i <- 0 until words.length - 1) yield words(i) + "-" + words(i+1)
+})
+
+wordsPairdRDD.take(11).foreach(println)
+```
+result:
+<img width="1496" height="860" alt="image" src="https://github.com/user-attachments/assets/661730af-c5dd-4e35-9418-6ab37dd5a88d" />
+
+
+
+
+
+
 
