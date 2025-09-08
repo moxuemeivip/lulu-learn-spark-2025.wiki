@@ -155,6 +155,13 @@ wordsPairdRDD.take(11).foreach(println)
 result:
 <img width="1496" height="860" alt="image" src="https://github.com/user-attachments/assets/661730af-c5dd-4e35-9418-6ab37dd5a88d" />
 
+filter：过滤 RDD
+
+<img width="1397" height="582" alt="image" src="https://github.com/user-attachments/assets/e5b5efe5-2253-407a-ba4b-ed31d6c8b3bb" />
+
+
+
+
 
 
 
