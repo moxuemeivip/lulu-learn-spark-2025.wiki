@@ -15,6 +15,8 @@ employeesDF.printSchema()
 
 # Show DataFrame content
 employeesDF.show()
+
+employeesDF.explain()
 ```
 printSchema executed with expected result but show() failed with exception.  
 ```
@@ -141,8 +143,27 @@ Adding `os.environ['PYSPARK_PYTHON'] = r'C:\luluWorkspace\anaconda3\envs\spark_e
 
 
 Tried `employeesDF.show()` with and without the `PYSPARK_PYTHON` setting:  
-- **With the setting**: Executors use the correct `spark_env` Python, and `show()` works.  
 - **Without the setting**: Executors use a mismatched Python, crash, and `show()` fails with the `SocketException`.  
+- **With the setting**: Executors use the correct `spark_env` Python, and `show()` works.    
+```
+root
+ |-- id: long (nullable = true)
+ |-- name: string (nullable = true)
+ |-- age: long (nullable = true)
+ |-- gender: string (nullable = true)
+
++---+-------+---+------+
+| id|   name|age|gender|
++---+-------+---+------+
+|  1|   John| 26|  Male|
+|  2|   Lily| 28|Female|
+|  3|Raymond| 30|  Male|
++---+-------+---+------+
+
+== Physical Plan ==
+*(1) Scan ExistingRDD[id#0L,name#1,age#2L,gender#3]
+```
+
 
 I have base and spark_env conda environments and installed with different Python versions:  
 (base):Python 3.13.5  
